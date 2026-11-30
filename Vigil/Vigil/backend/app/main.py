@@ -77,6 +77,19 @@ def create_app() -> FastAPI:
                 return FileResponse(str(dashboard_file))
         return JSONResponse({"error": "Console template not found"}, status_code=404)
 
+    @app.get("/capsule", tags=["Capsule Engine"])
+    @app.get("/prism-capsule", tags=["Capsule Engine"])
+    async def capsule_view():
+        potential_paths = [
+            REPO_ROOT.parent.parent / "capsule_engine" / "prism_capsule_standalone.html",
+            REPO_ROOT.parent / "capsule_engine" / "prism_capsule_standalone.html",
+            REPO_ROOT / "capsule_engine" / "prism_capsule_standalone.html",
+        ]
+        for p in potential_paths:
+            if p.exists():
+                return FileResponse(str(p))
+        return JSONResponse({"error": "Capsule engine component not found"}, status_code=404)
+
     @app.get("/", tags=["Root"])
     async def root(request: Request):
         accept = request.headers.get("accept", "")

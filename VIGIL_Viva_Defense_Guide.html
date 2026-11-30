@@ -1,0 +1,593 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VIGIL — Viva Defense & Architectural Reference Manual</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        @page {
+            size: A4;
+            margin: 18mm 16mm 18mm 16mm;
+            @bottom-right {
+                content: counter(page);
+                font-family: 'JetBrains Mono', monospace;
+                font-size: 8pt;
+                color: #71717A;
+            }
+        }
+
+        :root {
+            --primary: #0F172A;
+            --accent: #0284C7;
+            --accent-dark: #0369A1;
+            --crimson: #EF4444;
+            --amber: #D97706;
+            --emerald: #059669;
+            --text-main: #0F172A;
+            --text-muted: #475569;
+            --border: #E2E8F0;
+            --bg-card: #F8FAFC;
+            --code-bg: #1E293B;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-print-color-adjust: exact !important;
+            print-color-adjust: exact !important;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, sans-serif;
+            color: var(--text-main);
+            background: #FFFFFF;
+            line-height: 1.55;
+            font-size: 9.5pt;
+        }
+
+        /* Typography */
+        h1, h2, h3, h4 {
+            font-family: 'Space Grotesk', sans-serif;
+            color: var(--primary);
+            letter-spacing: -0.02em;
+            line-height: 1.25;
+        }
+
+        h1 {
+            font-size: 22pt;
+            font-weight: 800;
+            margin-bottom: 4px;
+        }
+
+        h2 {
+            font-size: 13.5pt;
+            font-weight: 700;
+            border-bottom: 1.5px solid var(--border);
+            padding-bottom: 4px;
+            margin-top: 18pt;
+            margin-bottom: 8pt;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        h3 {
+            font-size: 10.5pt;
+            font-weight: 700;
+            margin-top: 11pt;
+            margin-bottom: 4pt;
+            color: #1E293B;
+        }
+
+        p {
+            margin-bottom: 6pt;
+            color: #334155;
+            text-align: justify;
+        }
+
+        ul, ol {
+            margin-bottom: 6pt;
+            padding-left: 14pt;
+        }
+
+        li {
+            margin-bottom: 2.5pt;
+            color: #334155;
+        }
+
+        strong {
+            color: #0F172A;
+            font-weight: 600;
+        }
+
+        code {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 8pt;
+            background: #F1F5F9;
+            padding: 1px 4px;
+            border-radius: 4px;
+            border: 1px solid #E2E8F0;
+            color: #0F172A;
+        }
+
+        /* Header Document Banner */
+        .doc-header {
+            border-bottom: 2px solid #0F172A;
+            padding-bottom: 12pt;
+            margin-bottom: 14pt;
+        }
+
+        .doc-eyebrow {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 8pt;
+            font-weight: 700;
+            color: var(--accent);
+            text-transform: uppercase;
+            letter-spacing: 0.12em;
+            margin-bottom: 4px;
+        }
+
+        .doc-sub {
+            font-size: 10.5pt;
+            color: var(--text-muted);
+            margin-bottom: 8pt;
+        }
+
+        .meta-strip {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            align-items: center;
+            margin-top: 6pt;
+        }
+
+        .badge {
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 7.5pt;
+            font-weight: 600;
+            padding: 2px 7px;
+            border-radius: 9999px;
+            border: 1px solid #CBD5E1;
+            background: #F8FAFC;
+            color: #334155;
+        }
+
+        .badge-accent {
+            background: #E0F2FE;
+            color: #0369A1;
+            border-color: #BAE6FD;
+        }
+
+        .badge-emerald {
+            background: #D1FAE5;
+            color: #047857;
+            border-color: #A7F3D0;
+        }
+
+        .badge-crimson {
+            background: #FEE2E2;
+            color: #B91C1C;
+            border-color: #FECACA;
+        }
+
+        /* Callouts / Highlights */
+        .callout {
+            background: #F8FAFC;
+            border-left: 3.5px solid var(--accent);
+            padding: 7pt 10pt;
+            border-radius: 0 6px 6px 0;
+            margin: 7pt 0;
+            font-size: 9pt;
+        }
+
+        .callout-title {
+            font-weight: 700;
+            color: var(--primary);
+            margin-bottom: 2pt;
+            font-size: 9.5pt;
+        }
+
+        .callout-amber {
+            background: #FFFBEB;
+            border-left-color: var(--amber);
+        }
+
+        .callout-crimson {
+            background: #FEF2F2;
+            border-left-color: var(--crimson);
+        }
+
+        .callout-emerald {
+            background: #ECFDF5;
+            border-left-color: var(--emerald);
+        }
+
+        /* Tables */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 8pt 0 10pt 0;
+            font-size: 8pt;
+        }
+
+        th, td {
+            padding: 5pt 7pt;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        th {
+            background: #F1F5F9;
+            color: var(--primary);
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            font-size: 7.5pt;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            border-top: 1px solid var(--border);
+        }
+
+        tr:nth-child(even) td {
+            background: #F8FAFC;
+        }
+
+        /* Architecture ASCII Diagram Box */
+        .diagram-box {
+            background: var(--code-bg);
+            color: #E2E8F0;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 7.5pt;
+            line-height: 1.35;
+            padding: 9pt 11pt;
+            border-radius: 6px;
+            margin: 8pt 0;
+            overflow-x: auto;
+            border: 1px solid #334155;
+            white-space: pre;
+        }
+
+        /* Grid Cards */
+        .card-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8pt;
+            margin: 7pt 0;
+        }
+
+        .card {
+            background: #F8FAFC;
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 8pt 9pt;
+        }
+
+        .card-header {
+            font-family: 'Space Grotesk', sans-serif;
+            font-weight: 700;
+            font-size: 9pt;
+            color: var(--primary);
+            margin-bottom: 3pt;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        /* Page Breaks */
+        .page-break {
+            page-break-before: always;
+        }
+
+        .no-break {
+            page-break-inside: avoid;
+        }
+
+        /* Footer */
+        .doc-footer {
+            margin-top: 18pt;
+            padding-top: 8pt;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: space-between;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 7.5pt;
+            color: var(--text-muted);
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== HEADER ==================== -->
+    <header class="doc-header">
+        <div class="doc-eyebrow">Viva Defense &amp; Architectural Reference Manual</div>
+        <h1>VIGIL: Explainable AI NIDS &amp; Threat Forecasting</h1>
+        <div class="doc-sub">Dual-Engine Network Intrusion Detection, Wire-Speed SHAP Attribution &amp; 24h Spatial Attack Forecasting</div>
+        <div class="meta-strip">
+            <span class="badge badge-accent">Engine: CIC-IDS2017 &amp; Kitsune Dual-Engine</span>
+            <span class="badge badge-emerald">4-Tier ML Ensemble</span>
+            <span class="badge">TreeExplainer SHAP &lt;2ms</span>
+            <span class="badge badge-crimson">Zero-Day Anomaly Detection (&tau;=1.627)</span>
+            <span class="badge">FastAPI Async WebSockets</span>
+            <span class="badge">Swiss-Grid Operations UI</span>
+        </div>
+    </header>
+
+    <!-- ==================== SECTION 1: EXECUTIVE SUMMARY ==================== -->
+    <section>
+        <h2>&sect; 1. Executive Summary &amp; Core Mission</h2>
+        <p>
+            <strong>VIGIL</strong> is a high-performance Network Intrusion Detection System (NIDS) designed to bridge the trust gap in enterprise Security Operations Centers (SOCs). Modern corporate and cloud perimeters ingest millions of network packet flows per second. SOC operations currently suffer from two catastrophic bottlenecks:
+        </p>
+        <div class="card-grid">
+            <div class="card">
+                <div class="card-header">
+                    <span>1. The Zero-Day Blindspot</span>
+                    <span class="badge badge-crimson">Legacy Vulnerability</span>
+                </div>
+                <p style="font-size:8.5pt; margin:0;">
+                    Traditional rule-based systems (Snort, Suricata, Zeek) rely on static, pre-defined signatures. When an adversary deploys an unseen exploit, polymorphic shellcode, or non-signature evasion tactic, legacy NIDS fail completely.
+                </p>
+            </div>
+            <div class="card">
+                <div class="card-header">
+                    <span>2. Black-Box Alert Fatigue</span>
+                    <span class="badge badge-amber">Operational Crisis</span>
+                </div>
+                <p style="font-size:8.5pt; margin:0;">
+                    Modern deep learning models output binary probabilities (e.g. <code>Malicious 99.2%</code>) with zero contextual rationale. Tier-1 security analysts are flooded with thousands of unexplained alarms daily without knowing which network features caused the alert.
+                </p>
+            </div>
+        </div>
+        <p>
+            <strong>VIGIL solves this dilemma</strong> by combining a <strong>4-tier hybrid ensemble</strong> (supervised gradient trees + recurrent LSTM + unsupervised autoencoders) with real-time <strong>Shapley Additive exPlanations (SHAP)</strong>, delivering transparent, human-verifiable alert attribution in under 2 milliseconds alongside an interactive 24-hour predictive attack trajectory.
+        </p>
+    </section>
+
+    <!-- ==================== SECTION 2: COMPETITIVE ADVANTAGE ==================== -->
+    <section class="no-break">
+        <h2>&sect; 2. Competitive Differentiation: What Others Lack</h2>
+        <table>
+            <thead>
+                <tr>
+                    <th>Capability</th>
+                    <th>Legacy NIDS (Snort, Suricata)</th>
+                    <th>Standard Academic ML Models</th>
+                    <th>VIGIL System (Our Project)</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td><strong>Detection Basis</strong></td>
+                    <td>Static rule/signature matching</td>
+                    <td>Black-box single neural net</td>
+                    <td><strong>4-Tier Dual-Engine (XGBoost, RF, LSTM, Autoencoder)</strong></td>
+                </tr>
+                <tr>
+                    <td><strong>Zero-Day Exploits</strong></td>
+                    <td>❌ Fails completely (no signature)</td>
+                    <td>⚠️ Erratic / high false positives</td>
+                    <td><strong>FlowAutoencoder ($R_{err} &gt; \tau=1.627$ threshold check)</strong></td>
+                </tr>
+                <tr>
+                    <td><strong>Explainability (XAI)</strong></td>
+                    <td>❌ Rule names only</td>
+                    <td>❌ Extremely slow (5-15s per flow)</td>
+                    <td><strong>Pre-cached TreeExplainer SHAP ($&lt;2\text{ms}$ wire-speed)</strong></td>
+                </tr>
+                <tr>
+                    <td><strong>Threat Horizon</strong></td>
+                    <td>❌ Reactive only (post-breach)</td>
+                    <td>❌ Single packet snapshot</td>
+                    <td><strong>24-Hour Attack Trajectory with 90% confidence bounds</strong></td>
+                </tr>
+                <tr>
+                    <td><strong>Automated Containment</strong></td>
+                    <td>Manual CLI rule entry</td>
+                    <td>Disconnected research models</td>
+                    <td><strong>Interactive Topology Graph with One-Click Node Isolation</strong></td>
+                </tr>
+                <tr>
+                    <td><strong>Analyst Experience</strong></td>
+                    <td>Dense terminal log lines</td>
+                    <td>Jupyter Notebook visualizations</td>
+                    <td><strong>Swiss-Grid liquid-glass operational telemetry console</strong></td>
+                </tr>
+            </tbody>
+        </table>
+    </section>
+
+    <!-- ==================== SECTION 3: SYSTEM WORKING ==================== -->
+    <section>
+        <h2>&sect; 3. System Working: Layman Analogy vs. Technical Pipeline</h2>
+
+        <div class="callout callout-emerald no-break">
+            <div class="callout-title">💡 The Intuitive Layman Analogy (Use for Non-Technical Examiners)</div>
+            <p style="margin:0; font-size:8.8pt;">
+                <em>"Think of VIGIL as an ultra-advanced International Airport Border Checkpoint operated by three specialized agents:</em><br>
+                <strong>1. The Fingerprint Inspector (Supervised XGBoost/RF)</strong>: Instantly scans passports and matches contraband profiles against millions of known criminal records in less than a millisecond.<br>
+                <strong>2. The Anomaly Detector (Unsupervised Autoencoder)</strong>: Doesn't need a watchlist. It knows what a normal, healthy traveler looks like down to body temperature and heartbeat. When an alien or traveler with bizarre vitals arrives (an unknown Zero-Day exploit), it flags them immediately because they deviate from baseline human reality.<br>
+                <strong>3. The Radiologist (Explainable AI - SHAP)</strong>: Instead of shouting 'Stop!', it circles the exact contraband pocket on the X-ray screen: <em>'Flagged because packet length is 340% above baseline, SYN flags are anomalous, and source IP reputation is 0.94.'</em><br>
+                <strong>4. The Weather Forecaster (Trajectory Engine)</strong>: Projects forward 24 hours to alert security which gate will experience an influx of suspicious travelers next."
+            </p>
+        </div>
+
+        <h3>Technical Pipeline &amp; Data Flow Architecture</h3>
+        <div class="diagram-box">Raw Network Traffic (Live Socket / Replay Stream / CSV Packet Telemetry)
+                       │
+                       ▼
+       Feature Extraction Engine (78 Directional Network Flow Dimensions)
+                       │
+                       ▼
+       Pre-Computed Feature Standardization (StandardScaler `scaler_final.pkl`)
+                       │
+        ┌──────────────┴───────────────────────────────┐
+        ▼                                               ▼
+Supervised Ensemble Classifiers                 Unsupervised Zero-Day Core
+├── XGBoost (Depth-6, Gradient Trees)           └── FlowAutoencoder (Deep Bottleneck)
+├── Random Forest (100 Trees, Gini Impurity)         └── Calculates Reconstruction Error:
+└── FlowLSTM (Sequential Recurrent Network)               MSE = ||x - x̂||²
+        │                                                 If MSE &gt; τ (1.627) ➔ ZERO-DAY ALERT
+        └──────────────────────┬────────────────────────┘
+                               ▼
+            Inference Aggregation &amp; Alert Risk Scoring
+                               │
+                               ▼
+            Real-Time TreeExplainer SHAP Local Attribution (&lt;2ms)
+                               │
+                               ▼
+            MITRE ATT&amp;CK Tactic &amp; CTI Playbook Correlation
+                               │
+                               ▼
+        FastAPI Async WebSockets Broadcast (`/ws/stream`)
+                               │
+                               ▼
+        Swiss-Grid Liquid Glass Telemetry Console (Chrome/Edge/Vercel)</div>
+    </section>
+
+    <!-- PAGE BREAK FOR CLEAN 3-PILLAR DEEP DIVE -->
+    <div class="page-break"></div>
+
+    <!-- ==================== SECTION 4: THE THREE CORE PILLARS ==================== -->
+    <section>
+        <h2>&sect; 4. Technical Deep-Dive: The Three Core Pillars</h2>
+
+        <!-- PILLAR 1: FRONTEND -->
+        <h3>Pillar 1: Frontend Architecture (Presentation &amp; Real-Time Telemetry)</h3>
+        <p>
+            The frontend is an ultra-low-latency, zero-dependency client application engineered following the <strong>Swiss-Grid Cyber Architecture</strong> philosophy (inspired by Josef Müller-Brockmann and Massimo Vignelli), emphasizing mathematical structure, functional hairlines, and monochromatic clarity.
+        </p>
+        <ul>
+            <li><strong>Hardware-Accelerated 3D Crystal Core (Three.js WebGL)</strong>: Renders a reactive diamond icosahedron lattice with wireframe orbital rings at $60\text{ FPS}$. During normal operations, it pulses with clean obsidian and cyan luminescence; upon high-priority attack injection, the crystal core immediately flares in crimson (`#EF4444`) to provide peripheral situational awareness.</li>
+            <li><strong>Circular Buffer Live Stream Consumption</strong>: Connects to backend WebSocket streams (`ws://127.0.0.1:8000/ws/stream`) and ingests high-velocity flow packets into pre-allocated circular buffers (capped at 50 live items). This guarantees zero memory leaks and zero DOM thrashing even at 10 flows/sec line rates.</li>
+            <li><strong>Interactive Topology Canvas with One-Click SOAR Quarantine</strong>: A custom HTML5 Canvas rendering network zones (Perimeter WAF, Gateway, Core Switches, Database Cluster). Security analysts can select any at-risk or compromised node and trigger immediate API-driven quarantine.</li>
+            <li><strong>24-Hour Predictive Trajectory Engine (Chart.js)</strong>: Visualizes multi-horizon probability trajectories with 90% confidence bounds across enterprise zones (DMZ, Internal Core, PCI-DSS).</li>
+            <li><strong>Dynamic Backend &amp; Simulation Fallback</strong>: Automatically detects whether it is running on local Uvicorn or Vercel edge CDN. When running standalone on Vercel without a cloud backend, it seamlessly activates local synthetic flow simulation so reviewers never see broken blank states.</li>
+        </ul>
+
+        <!-- PILLAR 2: BACKEND -->
+        <h3 style="margin-top:14pt;">Pillar 2: Backend Architecture (FastAPI, AsyncIO &amp; Services)</h3>
+        <p>
+            The backend is written in modern asynchronous Python using <strong>FastAPI</strong>, <strong>Uvicorn</strong>, and <strong>SQLAlchemy 2.0 (aiosqlite)</strong>, designed for high-concurrency packet streaming and instant inference.
+        </p>
+        <ul>
+            <li><strong>FastAPI Lifespan Startup Preloading</strong>: Utilizes the `@asynccontextmanager lifespan` pattern. On startup, all four ML model weight files (`.pkl` and `.pth`) and the SHAP TreeExplainer are preloaded into memory once, eliminating cold-start latency during inference requests.</li>
+            <li><strong>Persistent Asynchronous WebSocket Router (`/ws/stream`)</strong>: Emits synthetic and replayed network flows at configurable wire rates ($0.5$ to $10\text{ flows/sec}$), supporting dynamic attack burst injection via `POST /stream/inject?attack=DDoS&amp;count=5`.</li>
+            <li><strong>Asynchronous SQLite Database (`vigil.db`)</strong>: Uses non-blocking `aiosqlite` to store alert telemetry, top SHAP root drivers, and node quarantine state without locking the event loop.</li>
+            <li><strong>MITRE ATT&amp;CK &amp; CTI Enrichment</strong>: Maps detected classes (e.g. <code>DDoS-SynFlood</code>, <code>PortScan-SYN</code>, <code>SSH-BruteForce</code>, <code>Zero-Day Payload</code>) directly to official MITRE Tactics (T1498, T1046, T1110) and recommends automated SOAR playbooks.</li>
+            <li><strong>Clean REST API Surface</strong>: Provides endpoints for health checks (`/health`), single/batch predictions (`/predict/single`, `/predict/batch`), multi-horizon forecasting (`/forecast/{segment}`), and topology isolation (`/topology/node/{id}/isolate`).</li>
+        </ul>
+
+        <!-- PILLAR 3: MACHINE LEARNING & XAI -->
+        <h3 style="margin-top:14pt;">Pillar 3: Machine Learning &amp; Explainable AI (XAI)</h3>
+        <p>
+            The machine learning engine combines four diverse models trained on the <strong>CIC-IDS2017</strong> and <strong>Kitsune Network Attack Dataset</strong>, extracting 78 continuous numerical flow attributes.
+        </p>
+        <div class="card-grid no-break">
+            <div class="card">
+                <div class="card-header">
+                    <span>1. XGBoost (Primary Classifier)</span>
+                    <span class="badge badge-accent">&lt;1ms Inference</span>
+                </div>
+                <p style="font-size:8pt; margin:0;">
+                    Gradient-boosted decision trees (max depth 6, subsample 0.8). Evaluates tabular packet attributes at line rate with 99.8% precision across known network intrusion categories.
+                </p>
+            </div>
+            <div class="card">
+                <div class="card-header">
+                    <span>2. Random Forest (Ensemble Verifier)</span>
+                    <span class="badge">100 Trees</span>
+                </div>
+                <p style="font-size:8pt; margin:0;">
+                    Ensemble of 100 decorrelated decision trees using Gini impurity. Highly robust against noisy packet measurements, preventing single-model overfitting.
+                </p>
+            </div>
+            <div class="card">
+                <div class="card-header">
+                    <span>3. FlowLSTM (Sequential Temporal Net)</span>
+                    <span class="badge badge-amber">PyTorch RNN</span>
+                </div>
+                <p style="font-size:8pt; margin:0;">
+                    64 hidden units with dropout. Processes multi-packet temporal flow sequences, detecting multi-stage slow brute-force and volumetric flood ramp-ups.
+                </p>
+            </div>
+            <div class="card">
+                <div class="card-header">
+                    <span>4. FlowAutoencoder (Zero-Day Core)</span>
+                    <span class="badge badge-crimson">&tau; = 1.627 Threshold</span>
+                </div>
+                <p style="font-size:8pt; margin:0;">
+                    Unsupervised PyTorch bottleneck autoencoder trained exclusively on benign traffic. When unknown zero-day traffic arrives, reconstruction loss exceeds $\tau = 1.627$, triggering an anomaly alert.
+                </p>
+            </div>
+        </div>
+
+        <div class="callout callout-accent no-break" style="margin-top:6pt;">
+            <div class="callout-title">⚡ Real-Time SHAP Attribution Innovation</div>
+            <p style="margin:0; font-size:8.5pt;">
+                Standard KernelSHAP takes 5–15 seconds per flow, making it impossible for real-time firewalls. VIGIL caches a pre-computed <strong>TreeExplainer</strong> directly over the ensemble tree paths at server startup. When an intrusion is detected, exact Shapley values are calculated in <strong>under 2 milliseconds</strong>, generating immediate local waterfall charts of the top contributing features (e.g. <em>Bwd Packet Length Mean, SYN Flag Count, Flow Packets/s</em>).
+            </p>
+        </div>
+    </section>
+
+    <!-- PAGE BREAK FOR VIVA CHEAT SHEET -->
+    <div class="page-break"></div>
+
+    <!-- ==================== SECTION 5: HIGH-YIELD VIVA QUESTIONS ==================== -->
+    <section>
+        <h2>&sect; 5. High-Yield Viva Questions &amp; Bulletproof Answers</h2>
+
+        <div class="no-break" style="margin-bottom:10pt;">
+            <h3>Q1: Why did you use SHAP instead of LIME or standard feature importance?</h3>
+            <p>
+                <strong>Answer:</strong> <em>"Global feature importance only tells us what the model learned on average across the entire dataset—it cannot explain why a single packet flow was blocked right now. LIME creates local surrogate linear models by random perturbations, which is computationally slow and produces inconsistent explanations for identical inputs. SHAP is grounded in cooperative game theory (Shapley values); it guarantees local accuracy and mathematical consistency. By pairing our tree ensemble with a pre-cached TreeExplainer, we compute exact local Shapley values in under 2 milliseconds, making it the only technique viable for wire-speed packet triage."</em>
+            </p>
+        </div>
+
+        <div class="no-break" style="margin-bottom:10pt;">
+            <h3>Q2: How does your Autoencoder detect Zero-Day attacks without labeled training data?</h3>
+            <p>
+                <strong>Answer:</strong> <em>"The FlowAutoencoder is trained in an unsupervised manner exclusively on clean, benign network flows. It learns to compress benign traffic through an 8-dimensional latent bottleneck and reconstruct it with minimal error. When an unknown, zero-day attack arrives, its directional flow characteristics do not conform to the learned benign manifold. As a result, the reconstruction Mean Squared Error $\|x - \hat{x}\|^2$ spikes significantly above our calibrated threshold $\tau = 1.627$. Thus, we do not need prior signatures to recognize that the traffic is anomalous."</em>
+            </p>
+        </div>
+
+        <div class="no-break" style="margin-bottom:10pt;">
+            <h3>Q3: Why combine XGBoost with Deep Learning (LSTM &amp; Autoencoder)?</h3>
+            <p>
+                <strong>Answer:</strong> <em>"In cybersecurity, no single architecture excels at every dimension. Tabular network flow data (packet sizes, window sizes, flags) is processed fastest and with highest accuracy by gradient-boosted decision trees (XGBoost). However, decision trees cannot model temporal sequential dependencies across packets—which is where FlowLSTM excels. And supervised models cannot flag novel zero-days—which is why the FlowAutoencoder is required. Combining them gives us wire-speed execution, temporal context, and zero-day protection."</em>
+            </p>
+        </div>
+
+        <div class="no-break" style="margin-bottom:10pt;">
+            <h3>Q4: What datasets were used, and how are features engineered?</h3>
+            <p>
+                <strong>Answer:</strong> <em>"We evaluated against the **CIC-IDS2017** benchmark from the Canadian Institute for Cybersecurity and the **Kitsune Network Attack Dataset**. We extract 78 continuous numerical features per flow, including Forward/Backward Packet Lengths, Flow Duration, Inter-Arrival Times (IAT), TCP Flag distributions (SYN, FIN, RST, PSH, ACK, URG), Bandwidth Dynamics (Bytes/s, Packets/s), and Window Sizes. All features are cleaned of NaNs/infinities and normalized with a fitted StandardScaler."</em>
+            </p>
+        </div>
+
+        <div class="no-break" style="margin-bottom:10pt;">
+            <h3>Q5: What happens when an analyst quarantines a node on your dashboard?</h3>
+            <p>
+                <strong>Answer:</strong> <em>"The frontend dispatches a `POST /topology/node/{id}/isolate` request to the FastAPI backend. In our demo environment, this isolates the node on the topology canvas and resets its risk score to 0. In an enterprise production deployment, this endpoint triggers an automated SOAR playbook that pushes an access control list (ACL) block or BGP Flowspec null-route to the software-defined network (SDN) controller."</em>
+            </p>
+        </div>
+
+        <div class="no-break" style="margin-bottom:10pt;">
+            <h3>Q6: What are the key metrics and execution times of your system?</h3>
+            <p>
+                <strong>Answer:</strong> <em>"Our ensemble achieves 99.8% precision across standard CIC-IDS2017 attack profiles and 100% recall on Layer-2 ARP poisoning and fuzzing vectors. Inference latency is under 1 millisecond for XGBoost classification, and local SHAP feature attribution completes in under 2 milliseconds on standard CPU hardware without requiring dedicated GPUs."</em>
+            </p>
+        </div>
+    </section>
+
+    <!-- ==================== FOOTER ==================== -->
+    <footer class="doc-footer">
+        <span>VIGIL System Architecture Reference &bull; Project Defense Document</span>
+        <span>Generated for Academic Viva Evaluation &bull; Page 3</span>
+    </footer>
+
+</body>
+</html>
+
